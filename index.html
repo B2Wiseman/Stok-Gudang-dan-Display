@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Gudang Display</title>
+<style>
+:root{
+  --purple:#8b78d8;--purple-dark:#6854b8;--lavender:#f1edff;
+  --pink:#ffeaf2;--blue:#eaf3ff;--bg:#f8f7fc;
+  --text:#29263b;--muted:#89869b;--line:#eeedf3;
+  --white:#fff;--green:#36a987;--red:#e36b82;
+  --shadow:0 8px 28px rgba(67,51,115,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:white;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:5;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 28px}
+.brand-icon{width:42px;height:42px;border-radius:14px;background:var(--lavender);display:grid;place-items:center;font-size:22px}
+.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);margin-top:4px}
+.nav-label{font-size:10px;letter-spacing:1.4px;color:#aaa5ba;font-weight:800;padding:12px}
+.nav button{width:100%;border:0;background:transparent;padding:12px;border-radius:12px;text-align:left;color:#77738b;margin:3px 0;display:flex;gap:12px;align-items:center}
+.nav button.active,.nav button:hover{background:var(--lavender);color:var(--purple-dark);font-weight:700}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidebar-note{margin:28px 5px 0;background:var(--pink);padding:14px;border-radius:14px;font-size:12px;color:#8e6177;line-height:1.6}
+.main{margin-left:250px;width:calc(100% - 250px);padding:26px 32px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+.topbar h1{font-size:24px;margin:0}.topbar p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.search{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:220px;outline:none}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700}
+.btn-primary{background:var(--purple);color:white}.btn-primary:hover{background:var(--purple-dark)}
+.btn-light{background:var(--lavender);color:var(--purple-dark)}
+.btn-danger{background:#fff0f2;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;font-size:27px;margin-top:13px}
+.stat small{color:var(--muted);font-size:11px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.panel-head h2{font-size:16px;margin:0}.panel-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+th{text-align:left;background:#faf9fd;color:#89859c;padding:13px 12px;font-size:10px;letter-spacing:.5px;white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:hover td{background:#fcfbff}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--lavender);color:var(--purple-dark);font-size:10px}
+.actions{display:flex;gap:6px}
+.icon-btn{border:0;border-radius:8px;background:#f5f3fb;padding:7px 9px;color:var(--purple-dark)}
+.empty{text-align:center;color:var(--muted);padding:40px}
+.modal-bg{position:fixed;inset:0;background:#211a3a77;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:20px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:18px;margin:0}
+.close{border:0;background:#f4f1fb;border-radius:10px;padding:8px 11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
+.field.full{grid-column:1/-1}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;right:22px;bottom:22px;background:#29263b;color:white;padding:13px 18px;border-radius:12px;z-index:30;display:none;box-shadow:var(--shadow)}
+.mobile-menu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}
+ .main{margin:0;width:100%;padding:20px 15px 40px}
+ .mobile-menu{display:block;border:0;background:white;border-radius:10px;padding:10px}
+ .topbar{align-items:flex-start}.topbar h1{font-size:20px}
+ .top-actions{flex-wrap:wrap;justify-content:flex-end}.search{width:100%;order:2}
+ .cards{gap:10px}.stat{padding:14px}.stat strong{font-size:22px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">📦</div>
+    <div><strong>Stock Gudang</strong><small>Inventory Management</small></div>
+  </div>
+  <div class="nav-label">MENU UTAMA</div>
+  <nav class="nav" id="navigation">
+    <button class="active" data-page="Dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="Master Barang"><span class="ico">📦</span>Master Barang</button>
+    <button data-page="Stok Gudang"><span class="ico">🏬</span>Stok Gudang</button>
+    <button data-page="Stok Display"><span class="ico">🛍️</span>Stok Display</button>
+  </nav>
+  <div class="nav-label">TRANSAKSI</div>
+  <nav class="nav">
+    <button data-page="Stok Masuk"><span class="ico">📥</span>Stok Masuk</button>
+    <button data-page="Stok Keluar"><span class="ico">📤</span>Stok Keluar</button>
+    <button data-page="Mutasi Stok"><span class="ico">🔄</span>Mutasi Stok</button>
+    <button data-page="Penyesuaian Stok"><span class="ico">📝</span>Penyesuaian Stok</button>
+    <button data-page="Riwayat Transaksi"><span class="ico">🕘</span>Riwayat Transaksi</button>
+  </nav>
+  <div class="sidebar-note">💡 Data website terhubung langsung dengan Google Sheets. Pastikan setiap transaksi diisi dengan benar.</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Ringkasan persediaan barang</p></div>
+    </div>
+    <div class="top-actions">
+      <input class="search" id="searchInput" placeholder="Cari data..." />
+      <button class="btn btn-light" id="refreshBtn">↻ Refresh</button>
+    </div>
+  </header>
+  <section id="content"><div class="empty">Memuat data...</div></section>
+</main>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Tambah Data</h2><button class="close" id="closeModal">✕</button></div>
+    <form id="dataForm"><div class="form-grid" id="formFields"></div>
+      <p class="notice" id="formNotice"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="cancelBtn">Batal</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Tempel URL Web App Apps Script setelah deployment. */
+const API_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
+
+const state = {
+  data:{}, page:'Dashboard', search:'', editRow:null, busy:false
+};
+
+const pageInfo = {
+  'Dashboard':'Ringkasan persediaan barang',
+  'Master Barang':'Daftar dan informasi seluruh barang',
+  'Stok Gudang':'Rekap persediaan di gudang',
+  'Stok Display':'Rekap persediaan di lokasi display',
+  'Stok Masuk':'Catat barang yang masuk ke gudang',
+  'Stok Keluar':'Catat barang yang keluar dari lokasi',
+  'Mutasi Stok':'Pemindahan barang antar lokasi atau kondisi',
+  'Penyesuaian Stok':'Perubahan kondisi dan koreksi stok',
+  'Riwayat Transaksi':'Catatan seluruh aktivitas persediaan'
+};
+
+const fieldOptions = {
+  'Kategori':['Perlengkapan Event','Display & Promosi','Perlengkapan Pendukung','Perlengkapan Showroom','Peralatan Listrik'],
+  'Satuan':['pcs','set','unit','roll','buah','paket'],
+  'Lokasi Asal':['Gudang','MBS','KK','Event','Pembelian'],
+  'Lokasi Tujuan':['Gudang','MBS','KK','Event'],
+  'Lokasi':['Gudang','MBS','KK','Event'],
+  'Kondisi':['Baik','Rusak Ringan','Rusak Berat'],
+  'Kondisi Asal':['Baik','Rusak Ringan','Rusak Berat'],
+  'Kondisi Tujuan':['Baik','Rusak Ringan','Rusak Berat'],
+  'Jenis penyesuaian':['Perubahan Kondisi','Barang Ditemukan','Barang Hilang','Koreksi Stok - Tambah','Koreksi Stok - Kurang']
+};
+
+function api(action, payload={}) {
+  return new Promise((resolve,reject)=>{
+    if(!API_URL.startsWith('https://script.google.com/')) {
+      reject(new Error('URL Apps Script belum dipasang di index.html.'));
+      return;
+    }
+    const callback='cb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>finish(new Error('Koneksi ke server timeout.')),30000);
+    function finish(err,result){
+      clearTimeout(timer);
+      try{delete window[callback]}catch(e){window[callback]=undefined}
+      script.remove();
+      if(err)reject(err);else resolve(result);
+    }
+    window[callback]=(result)=>{
+      if(!result || !result.success) finish(new Error(result?.message||'Permintaan gagal.'));
+      else finish(null,result);
+    };
+    const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const params=new URLSearchParams({action,callback});
+    if(action!=='read')params.set('p',encoded);
+    script.src=API_URL+'?'+params.toString();
+    script.onerror=()=>finish(new Error('Tidak dapat terhubung ke Apps Script.'));
+    document.body.appendChild(script);
+  });
+}
+
+async function loadData(){
+  if(state.busy)return;
+  state.busy=true;
+  document.getElementById('refreshBtn').textContent='Memuat...';
+  try{
+    const result=await api('read');
+    state.data=result.data||{};
+    render();
+  }catch(err){showToast(err.message)}
+  finally{
+    state.busy=false;
+    document.getElementById('refreshBtn').textContent='↻ Refresh';
+  }
+}
+
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function rowsOf(name){return state.data[name]?.rows||[]}
+function fmtNumber(v){
+  const n=Number(String(v??'').replace(/[^\d.-]/g,''));
+  return Number.isFinite(n)?n.toLocaleString('id-ID'):v||'0';
+}
+function render(){
+  document.getElementById('pageTitle').textContent=state.page;
+  document.getElementById('pageSubtitle').textContent=pageInfo[state.page]||'';
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));
+  if(state.page==='Dashboard')renderDashboard();
+  else renderTable(state.page);
+}
+function renderDashboard(){
+  const master=rowsOf('Master Barang');
+  const gudang=rowsOf('Stok Gudang');
+  const display=rowsOf('Stok Display');
+  const masuk=rowsOf('Stok Masuk');
+  const keluar=rowsOf('Stok Keluar');
+  const total=master.reduce((s,r)=>s+(Number(String(r['Total Stok']||'0').replace(/[^\d.-]/g,''))||0),0);
+  const damaged=master.filter(r=>/rusak|pemeriksaan/i.test(r['Status']||'')).length;
+  const cards=[
+    ['Total Jenis Barang',master.length,'📦', '#f1edff'],
+    ['Total Unit Stok',fmtNumber(total),'🧮','#eaf3ff'],
+    ['Barang Perlu Pemeriksaan',damaged,'⚠️','#fff0f3'],
+    ['Jenis Lokasi Stok',new Set(display.map(r=>r.Lokasi).filter(Boolean)).size+1,'🏬','#e9f8f2']
+  ];
+  document.getElementById('content').innerHTML=`
+    <div class="cards">${cards.map(c=>`
+      <div class="stat"><div class="stat-top"><span>${c[0]}</span><span class="stat-icon" style="background:${c[3]}">${c[2]}</span></div>
+      <strong>${c[1]}</strong><small>Data berdasarkan Google Sheets</small></div>`).join('')}</div>
+    <div class="panel"><div class="panel-head"><div><h2>Ringkasan Stok Barang</h2><p>Data terbaru dari Master Barang</p></div>
+    <button class="btn btn-light" onclick="goPage('Master Barang')">Lihat semua</button></div>
+    ${simpleTable(master.slice(0,8),['Nama Barang','Kategori','Total Stok','Satuan','Status'])}</div>
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Transaksi Stok Masuk</div><strong>${masuk.length}</strong><small>Catatan transaksi</small></div>
+      <div class="stat"><div class="stat-top">Transaksi Stok Keluar</div><strong>${keluar.length}</strong><small>Catatan transaksi</small></div>
+      <div class="stat"><div class="stat-top">Barang di Gudang</div><strong>${gudang.length}</strong><small>Baris rekap stok</small></div>
+      <div class="stat"><div class="stat-top">Barang di Display</div><strong>${display.length}</strong><small>Baris rekap stok</small></div>
+    </div>`;
+}
+function simpleTable(rows,headers){
+  if(!rows.length)return '<div class="empty">Belum ada data.</div>';
+  return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr>${headers.map(h=>`<td>${escapeHtml(r[h]||'—')}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+function renderTable(name){
+  const data=state.data[name]||{headers:[],rows:[],editable:[]};
+  const headers=data.headers.filter(Boolean);
+  const editable=(data.editable||[]).length>0;
+  let rows=data.rows||[];
+  if(state.search){
+    const q=state.search.toLowerCase();
+    rows=rows.filter(r=>headers.some(h=>String(r[h]||'').toLowerCase().includes(q)));
+  }
+  const visible=headers.filter(h=>h!=='Foto'&&h!=='Link Google Drive');
+  document.getElementById('content').innerHTML=`
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>${escapeHtml(name)}</h2><p>${rows.length} baris data${name==='Riwayat Transaksi'?' (maksimal 500 terbaru)':''}</p></div>
+        ${editable?'<button class="btn btn-primary" onclick="openForm()">＋ Tambah Data</button>':''}
+      </div>
+      <div class="table-wrap">
+      ${rows.length?`<table><thead><tr>${visible.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}<th>Aksi</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr>${visible.map(h=>{
+        let val=r[h]||'—';
+        if(h==='Status'||h.toLowerCase().includes('kondisi'))return `<td><span class="pill">${escapeHtml(val)}</span></td>`;
+        if(h==='Foto'&&val!=='—')return `<td><img src="${escapeHtml(val)}" width="42"></td>`;
+        return `<td>${escapeHtml(val)}</td>`;
+      }).join('')}
+      <td><div class="actions">${editable?`<button class="icon-btn" title="Edit" onclick="openForm(${r._row})">✎</button><button class="icon-btn" title="Hapus" onclick="removeRow(${r._row})">🗑</button>`:'<span class="pill">Lihat saja</span>'}</div></td>
+      </tr>`).join('')}</tbody></table>`:'<div class="empty">Tidak ada data yang cocok.</div>'}
+      </div>
+    </div>
+    <p class="notice">Kolom hasil perhitungan dikelola oleh rumus Google Sheets dan tidak diedit langsung melalui website.</p>`;
+}
+function goPage(page){
+  state.page=page;state.search='';
+  document.getElementById('searchInput').value='';
+  document.getElementById('sidebar').classList.remove('open');
+  render();
+}
+document.getElementById('navigation').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-page]');if(btn)goPage(btn.dataset.page);
+});
+document.querySelectorAll('.nav [data-page]').forEach(btn=>{
+  btn.addEventListener('click',()=>goPage(btn.dataset.page));
+});
+document.getElementById('searchInput').addEventListener('input',e=>{
+  state.search=e.target.value;
+  if(state.page!=='Dashboard')renderTable(state.page);
+});
+document.getElementById('refreshBtn').addEventListener('click',loadData);
+document.getElementById('menuBtn').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+document.getElementById('closeModal').addEventListener('click',closeForm);
+document.getElementById('cancelBtn').addEventListener('click',closeForm);
+
+function openForm(rowNumber=null){
+  const data=state.data[state.page];
+  if(!data||!data.editable?.length)return;
+  state.editRow=rowNumber;
+  const existing=rowNumber?data.rows.find(r=>Number(r._row)===Number(rowNumber)):{};
+  document.getElementById('modalTitle').textContent=rowNumber?'Edit Data':'Tambah Data';
+  document.getElementById('formNotice').textContent='Kolom rumus tidak ditampilkan karena dihitung otomatis oleh Google Sheets.';
+  const fields=document.getElementById('formFields');
+  fields.innerHTML=data.editable.map(header=>{
+    const value=existing?.[header]||'';
+    const isDate=header==='Tanggal';
+    const isNumber=['Stok Masuk','Stok keluar','Jumlah Mutasi','Jumlah Penyesuaian'].includes(header);
+    const options=fieldOptions[header];
+    let control='';
+    if(options){
+      control=`<select name="${escapeHtml(header)}" ${header==='Kategori'?'':'required'}>
+        <option value="">Pilih ${escapeHtml(header)}</option>
+        ${options.map(o=>`<option ${value===o?'selected':''} value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
+      </select>`;
+    }else{
+      let val=value;
+      if(isDate&&value){
+        const parts=String(value).split('/');
+        if(parts.length===3)val=`${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+      }
+      control=`<input name="${escapeHtml(header)}" type="${isDate?'date':isNumber?'number':'text'}"
+        ${isNumber?'min="0" step="any"':''}
+        ${['Nama Barang','Tanggal'].includes(header)?'required':''}
+        value="${escapeHtml(val)}" placeholder="Masukkan ${escapeHtml(header)}">`;
+    }
+    return `<div class="field"><label>${escapeHtml(header)}</label>${control}</div>`;
+  }).join('');
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeForm(){
+  document.getElementById('modalBg').classList.remove('show');
+  document.getElementById('dataForm').reset();
+  state.editRow=null;
+}
+document.getElementById('dataForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=state.data[state.page];
+  const values={};
+  new FormData(e.target).forEach((v,k)=>values[k]=v);
+  if(state.busy)return;
+  state.busy=true;
+  const btn=document.getElementById('saveBtn');
+  btn.disabled=true;btn.textContent='Menyimpan...';
+  try{
+    const result=await api('save',{sheet:state.page,row:state.editRow,values});
+    showToast(result.message);
+    closeForm();
+    await loadData();
+  }catch(err){showToast(err.message)}
+  finally{state.busy=false;btn.disabled=false;btn.textContent='Simpan Data'}
+});
+async function removeRow(row){
+  if(!confirm('Yakin ingin menghapus data ini? Kolom input pada baris tersebut akan dikosongkan.'))return;
+  if(state.busy)return;
+  state.busy=true;
+  try{
+    const result=await api('delete',{sheet:state.page,row});
+    showToast(result.message);
+    await loadData();
+  }catch(err){showToast(err.message)}
+  finally{state.busy=false}
+}
+function showToast(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;el.style.display='block';
+  setTimeout(()=>el.style.display='none',3500);
+}
+loadData();
+</script>
+</body>
+</html>
