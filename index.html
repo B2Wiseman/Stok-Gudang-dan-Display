@@ -13,6 +13,9 @@
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--border)}.toolbar-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:1}.search-box{width:min(290px,100%);position:relative}.search-box input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 13px 10px 36px;outline:none;background:#fbfaff}.search-symbol{position:absolute;left:12px;top:9px;color:#aaa6bd}.filter-select,.date-filter{border:1px solid var(--border);border-radius:10px;padding:10px 11px;background:#fff;color:#666378;max-width:190px;outline:none;font-size:12px}.filter-select:focus,.date-filter:focus,.search-box input:focus{border-color:#a99de9;box-shadow:0 0 0 3px rgba(120,104,216,.10)}.filter-count{font-size:11px;color:var(--muted);white-space:nowrap}
 .table-wrap{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:750px}th,td{padding:13px 15px;border-bottom:1px solid #f0eef5;text-align:left;vertical-align:middle;white-space:nowrap;font-size:12px}th{color:#858197;background:#fbfaff;font-size:11px;font-weight:800}td{color:#555368}tbody tr:hover{background:#fcfbff}.empty{padding:45px 20px;text-align:center;color:var(--muted)}.empty-icon{font-size:30px;margin-bottom:10px}.tag{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700;background:#f0eff7;color:#77748c}.tag-good{background:#e7f7f0;color:#269c75}.tag-warning{background:#fff5df;color:#b98424}.tag-danger{background:#fff0f1;color:#d65c68}.action-group{display:flex;gap:6px}.photo-thumb{width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(35,31,57,.42);z-index:50;align-items:center;justify-content:center;padding:15px}.modal-bg.show{display:flex}.modal{background:white;border-radius:18px;width:min(650px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 70px rgba(20,15,50,.2)}.modal-header{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.modal-title{font-size:17px;font-weight:800}.close-btn{border:0;background:#f3f1f8;width:32px;height:32px;border-radius:9px;font-size:18px;color:#77748c}.modal-body{padding:22px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;margin-bottom:7px;font-weight:700;font-size:12px;color:#666378}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none;color:var(--text)}.field textarea{resize:vertical;min-height:75px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#a99de9;box-shadow:0 0 0 3px rgba(120,104,216,.10)}.suggestion-help{color:var(--primary);font-size:11px;margin-top:7px}.form-notice{background:#f5f3ff;color:#7065b3;border-radius:10px;padding:11px 13px;font-size:11px;line-height:1.5;margin-bottom:17px}.modal-footer{display:flex;justify-content:flex-end;gap:9px;padding:16px 22px;border-top:1px solid var(--border)}.toast{position:fixed;bottom:22px;right:22px;background:#302d43;color:white;padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);z-index:100;max-width:min(380px,calc(100% - 40px));display:none;font-size:12px}.toast.show{display:block}.mobile-menu{display:none}.status-line{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.status-dot.busy{background:var(--yellow)}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-link{border:1px solid var(--border);border-radius:12px;background:#fff;text-align:left;padding:15px;color:var(--text)}.quick-link:hover{border-color:#c7bff1;background:#fbfaff}.quick-link strong{display:block;margin-top:7px;font-size:12px}.quick-link span{font-size:20px}
+
+.batch-area{grid-column:1/-1}.batch-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 12px}.batch-heading strong{font-size:13px}.batch-list{display:flex;flex-direction:column;gap:12px}.batch-item{border:1px solid var(--border);border-radius:13px;padding:15px;background:#fdfcff}.batch-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.batch-item-title{font-size:12px;font-weight:800;color:#6252c2}.batch-item-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.batch-item-fields .field.full{grid-column:1/-1}.batch-actions{display:flex;justify-content:flex-end;margin-top:12px}.batch-date{max-width:310px}.batch-progress{font-size:11px;color:var(--muted);margin-right:auto}
+@media(max-width:560px){.batch-item-fields{grid-template-columns:1fr}.batch-item-fields .field.full{grid-column:auto}.batch-heading{align-items:flex-start;flex-direction:column}.batch-date{max-width:none}}
 @media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0);box-shadow:10px 0 40px rgba(0,0,0,.12)}.main{margin-left:0;width:100%;padding:18px 14px 30px}.mobile-menu{display:inline-flex}.topbar{align-items:flex-start}.page-title{font-size:20px}.top-actions{justify-content:flex-end}.refresh-info{display:none}.stats-grid{gap:10px}.stat-card{padding:14px}.stat-value{font-size:22px}.dashboard-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar-left{width:100%}.search-box{width:100%;max-width:none}.filter-select,.date-filter{flex:1;max-width:none}}
 </style>
 </head>
@@ -317,56 +320,155 @@ function renderCell(header,value){
   return escapeHtml(value);
 }
 
+const BATCH_ENTRY_SHEETS = ['Stok Masuk','Stok Keluar','Mutasi Stok','Penyesuaian Stok'];
+
+function makeFieldControl(header,value='',idSuffix=''){
+  const isNumber=['Stok Masuk','Stok keluar','Jumlah Mutasi','Jumlah Penyesuaian'].includes(header);
+  const safeName=escapeHtml(header);
+  let control='';
+  if(header==='Nama Barang'){
+    const masterItems=[...new Set(rowsOf('Master Barang').map(r=>String(r['Nama Barang']||'').trim()).filter(Boolean))];
+    const listId='namaBarangSuggestions'+idSuffix;
+    control=`<input name="${safeName}" type="text" list="${listId}" autocomplete="off" required value="${escapeHtml(value)}" placeholder="Ketik nama barang..."><datalist id="${listId}">${masterItems.map(n=>`<option value="${escapeHtml(n)}"></option>`).join('')}</datalist><div class="suggestion-help">💡 Ketik beberapa huruf untuk melihat saran nama barang.</div>`;
+  }else if(FIELD_OPTIONS[header]){
+    control=`<select name="${safeName}" ${header==='Lokasi Asal'||header==='Lokasi Tujuan'||header==='Lokasi'||header.startsWith('Kondisi')?'required':''}><option value="">Pilih ${safeName}</option>${FIELD_OPTIONS[header].map(o=>`<option value="${escapeHtml(o)}" ${String(value)===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select>`;
+  }else if(isNumber){
+    control=`<input name="${safeName}" type="number" min="0" step="any" required value="${escapeHtml(value)}" placeholder="Masukkan ${safeName}">`;
+  }else if(header==='Keterangan'){
+    control=`<textarea name="${safeName}" placeholder="Masukkan keterangan...">${escapeHtml(value)}</textarea>`;
+  }else{
+    control=`<input name="${safeName}" type="text" value="${escapeHtml(value)}" placeholder="Masukkan ${safeName}">`;
+  }
+  const full=['Keterangan','Nama Barang'].includes(header);
+  return `<div class="field ${full?'full':''}"><label>${safeName}</label>${control}</div>`;
+}
+
+function addBatchItem(values={}){
+  const container=$('batchItems');
+  if(!container)return;
+  const data=state.data[state.page];
+  const fields=(data?.editable||[]).filter(h=>h!=='Tanggal');
+  const index=container.children.length+1;
+  const card=document.createElement('div');
+  card.className='batch-item';
+  card.innerHTML=`
+    <div class="batch-item-head">
+      <span class="batch-item-title">Barang #${index}</span>
+      <button type="button" class="btn btn-danger btn-small" data-remove-batch>Hapus</button>
+    </div>
+    <div class="batch-item-fields">
+      ${fields.map((header,i)=>makeFieldControl(header,values[header]||'','_'+Date.now()+'_'+index+'_'+i)).join('')}
+    </div>`;
+  card.querySelector('[data-remove-batch]').addEventListener('click',()=>{
+    if(container.children.length===1){showToast('Minimal harus ada satu barang.');return;}
+    card.remove();renumberBatchItems();
+  });
+  container.appendChild(card);
+}
+function renumberBatchItems(){
+  document.querySelectorAll('#batchItems .batch-item').forEach((card,i)=>{
+    const title=card.querySelector('.batch-item-title');if(title)title.textContent='Barang #'+(i+1);
+  });
+}
+function openBatchForm(){
+  const data=state.data[state.page];
+  $('modalTitle').textContent='Tambah Beberapa Barang';
+  $('formNotice').textContent='Isi tanggal satu kali, lalu tambahkan beberapa barang. Setiap barang akan disimpan sebagai baris transaksi tersendiri di Google Sheets.';
+  const dateField=data.editable.includes('Tanggal')
+    ?`<div class="field full batch-date"><label>Tanggal</label><input id="batchDate" type="date" required value="${todayISO()}"></div>`:'';
+  $('formFields').innerHTML=`
+    ${dateField}
+    <div class="batch-area">
+      <div class="batch-heading"><strong>Daftar Barang yang Akan Diproses</strong><button type="button" class="btn btn-light btn-small" id="addBatchItem">+ Tambah Barang</button></div>
+      <div class="batch-list" id="batchItems"></div>
+      <div class="batch-actions"><span class="batch-progress" id="batchCount">1 barang</span></div>
+    </div>`;
+  $('addBatchItem').addEventListener('click',()=>{addBatchItem();updateBatchCount();});
+  addBatchItem();
+  updateBatchCount();
+  $('modalBg').classList.add('show');
+}
+function updateBatchCount(){
+  const count=$('batchItems')?.children.length||0;
+  if($('batchCount'))$('batchCount').textContent=count+' barang akan disimpan';
+}
+
 function openForm(rowNumber=null){
   const data=state.data[state.page];if(!data||!data.editable?.length)return;
   state.editRow=rowNumber;
+  if(!rowNumber&&BATCH_ENTRY_SHEETS.includes(state.page)){
+    openBatchForm();return;
+  }
   const existing=rowNumber?data.rows.find(r=>Number(r._row)===Number(rowNumber)):{};
   if(rowNumber&&!existing){showToast('Data yang ingin diedit tidak ditemukan.');return;}
   $('modalTitle').textContent=rowNumber?'Edit Data':'Tambah Data';
   $('formNotice').textContent='Data akan disimpan langsung ke Google Sheets. Kolom hasil rumus dihitung otomatis dan tidak diedit melalui formulir.';
-  const masterItems=[...new Set(rowsOf('Master Barang').map(r=>String(r['Nama Barang']||'').trim()).filter(Boolean))];
   $('formFields').innerHTML=data.editable.map(header=>{
-    const value=existing?.[header]??'',isDate=header==='Tanggal';
-    const isNumber=['Stok Masuk','Stok keluar','Jumlah Mutasi','Jumlah Penyesuaian'].includes(header);
+    const value=existing?.[header]??'';
     let control='';
-    if(header==='Nama Barang'){
-      control=`<input name="${escapeHtml(header)}" type="text" list="namaBarangSuggestions" autocomplete="off" required value="${escapeHtml(value)}" placeholder="Ketik nama barang..."><datalist id="namaBarangSuggestions">${masterItems.map(n=>`<option value="${escapeHtml(n)}"></option>`).join('')}</datalist><div class="suggestion-help">💡 Ketik beberapa huruf untuk melihat saran nama barang dari Master Barang.</div>`;
-    }else if(FIELD_OPTIONS[header]){
-      control=`<select name="${escapeHtml(header)}"><option value="">Pilih ${escapeHtml(header)}</option>${FIELD_OPTIONS[header].map(o=>`<option value="${escapeHtml(o)}" ${String(value)===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select>`;
-    }else if(isDate){
+    if(header==='Tanggal'){
       control=`<input name="${escapeHtml(header)}" type="date" required value="${escapeHtml(value?dateToISO(value):todayISO())}">`;
-    }else if(isNumber){
-      control=`<input name="${escapeHtml(header)}" type="number" min="0" step="any" required value="${escapeHtml(value)}" placeholder="Masukkan ${escapeHtml(header)}">`;
-    }else if(header==='Keterangan'){
-      control=`<textarea name="${escapeHtml(header)}" placeholder="Masukkan keterangan...">${escapeHtml(value)}</textarea>`;
     }else{
-      control=`<input name="${escapeHtml(header)}" type="text" value="${escapeHtml(value)}" placeholder="Masukkan ${escapeHtml(header)}">`;
+      control=makeFieldControl(header,value,'_single_'+header.replace(/\W/g,''));
+      // makeFieldControl returns wrapper; use it directly below.
+      return control;
     }
     const full=['Keterangan','Nama Barang','Link Google Drive'].includes(header);
     return `<div class="field ${full?'full':''}"><label>${escapeHtml(header)}</label>${control}</div>`;
   }).join('');
   $('modalBg').classList.add('show');
 }
+
 function closeForm(){$('modalBg').classList.remove('show');$('dataForm').reset();state.editRow=null;}
 $('closeModal').addEventListener('click',closeForm);$('cancelBtn').addEventListener('click',closeForm);
 $('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg'))closeForm();});
 
 $('dataForm').addEventListener('submit',async e=>{
   e.preventDefault();if(state.busy)return;
-  const formData=new FormData(e.currentTarget),values={};formData.forEach((v,k)=>values[k]=String(v).trim());
-  if(state.page!=='Master Barang'&&values['Nama Barang']){
-    const known=rowsOf('Master Barang').map(r=>String(r['Nama Barang']||'').trim().toLowerCase());
-    if(!known.includes(values['Nama Barang'].toLowerCase())){showToast('Nama barang tidak ditemukan di Master Barang. Pilih nama dari saran yang tersedia.');return;}
+  const isBatch=!state.editRow&&BATCH_ENTRY_SHEETS.includes(state.page);
+  const known=rowsOf('Master Barang').map(r=>String(r['Nama Barang']||'').trim().toLowerCase());
+  const quantityFields=['Stok Masuk','Stok keluar','Jumlah Mutasi','Jumlah Penyesuaian'];
+  let payloads=[];
+
+  if(isBatch){
+    const date=$('batchDate')?.value||'';
+    const cards=[...document.querySelectorAll('#batchItems .batch-item')];
+    if(!cards.length){showToast('Tambahkan minimal satu barang.');return;}
+    for(let i=0;i<cards.length;i++){
+      const values={};
+      cards[i].querySelectorAll('[name]').forEach(el=>values[el.name]=String(el.value).trim());
+      if(date)values.Tanggal=date;
+      if(!values['Nama Barang']){showToast('Lengkapi Nama Barang pada barang #'+(i+1)+'.');return;}
+      if(!known.includes(values['Nama Barang'].toLowerCase())){showToast('Nama barang pada barang #'+(i+1)+' tidak ditemukan di Master Barang. Pilih dari saran.');return;}
+      for(const field of quantityFields){
+        if(Object.prototype.hasOwnProperty.call(values,field)&&parseNumber(values[field])<=0){showToast('Jumlah pada barang #'+(i+1)+' harus lebih besar dari 0.');return;}
+      }
+      payloads.push({sheet:state.page,row:0,values});
+    }
+  }else{
+    const formData=new FormData(e.currentTarget),values={};formData.forEach((v,k)=>values[k]=String(v).trim());
+    if(state.page!=='Master Barang'&&values['Nama Barang']&&!known.includes(values['Nama Barang'].toLowerCase())){showToast('Nama barang tidak ditemukan di Master Barang. Pilih nama dari saran yang tersedia.');return;}
+    for(const field of quantityFields){
+      if(Object.prototype.hasOwnProperty.call(values,field)&&parseNumber(values[field])<=0){showToast('Jumlah harus lebih besar dari 0.');return;}
+    }
+    payloads.push({sheet:state.page,row:state.editRow||0,values});
   }
-  for(const field of ['Stok Masuk','Stok keluar','Jumlah Mutasi','Jumlah Penyesuaian']){
-    if(Object.prototype.hasOwnProperty.call(values,field)&&parseNumber(values[field])<=0){showToast('Jumlah harus lebih besar dari 0.');return;}
-  }
-  const payload={sheet:state.page,row:state.editRow||0,values};
-  state.busy=true;$('saveBtn').disabled=true;$('saveBtn').textContent='Menyimpan...';
+
+  state.busy=true;$('saveBtn').disabled=true;$('saveBtn').textContent=isBatch?'Menyimpan 0/'+payloads.length+'...':'Menyimpan...';
   try{
-    const result=await apiSave(payload);showToast(result.message||'Data berhasil disimpan.');closeForm();await loadData(false);
-  }catch(error){showToast(error.message||'Gagal menyimpan data.');}
-  finally{state.busy=false;$('saveBtn').disabled=false;$('saveBtn').textContent='Simpan Data';}
+    let saved=0;
+    for(const payload of payloads){
+      await apiSave(payload);saved++;
+      if(isBatch)$('saveBtn').textContent='Menyimpan '+saved+'/'+payloads.length+'...';
+    }
+    showToast(isBatch?saved+' transaksi berhasil ditambahkan.':'Data berhasil disimpan.');
+    closeForm();await loadData(false);
+  }catch(error){
+    showToast('Penyimpanan terhenti setelah '+(isBatch?(''+saved+' dari '+payloads.length+' barang'):'proses')+'. '+(error.message||'Periksa koneksi dan data spreadsheet.'),6000);
+    if(isBatch&&saved>0)await loadData(false);
+  }finally{
+    state.busy=false;$('saveBtn').disabled=false;$('saveBtn').textContent='Simpan Data';
+  }
 });
 
 async function removeRow(rowNumber){
